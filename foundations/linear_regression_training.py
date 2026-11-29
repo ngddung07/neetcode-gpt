@@ -3,8 +3,8 @@ from numpy.typing import NDArray
 
 
 class Solution:
-    def get_derivative(self, model_prediction: NDArray[np.float64], ground_truth: NDArray[np.float64], N: int, X: NDArray[np.float64]) -> NDArray[np.float64]:
-        return np.squeeze(2 * (model_prediction - ground_truth) @ X / N) 
+    def get_derivative(self, model_prediction: NDArray[np.float64], ground_truth: NDArray[np.float64], X: NDArray[np.float64]) -> NDArray[np.float64]:
+        return np.squeeze(2 * (model_prediction - ground_truth) @ X) / len(X)
 
     def get_model_prediction(self, X: NDArray[np.float64], weights: NDArray[np.float64]) -> NDArray[np.float64]:
         return np.squeeze(weights @ X.T)
@@ -25,9 +25,8 @@ class Solution:
         # Return np.round(final_weights, 5)
         pass
         weights = initial_weights
-        N = len(X)
         for i in range(num_iterations):
             model_prediction = self.get_model_prediction(X, weights)
-            gradient = self.get_derivative(model_prediction, Y, N, X)
+            gradient = self.get_derivative(model_prediction, Y, X)
             weights -= self.learning_rate * gradient
         return np.round(weights, 5)
