@@ -11,9 +11,9 @@ class Solution:
         curr = x
         # Run with torch.no_grad(). Round to 4 decimals.
         with torch.no_grad():
-            for i, layer in enumerate(model):
+            for layer in model:
                 curr = layer(curr)
-                if i % 2 == 0: # After each nn.Linear, 
+                if isinstance(layer, nn.Linear): # After each nn.Linear, 
                     # record: mean, std, dead_fraction
                     mean = torch.round(curr.mean(), decimals = 4).item()
                     std = torch.round(curr.std(), decimals = 4).item()
@@ -40,7 +40,6 @@ class Solution:
                 mean, std, norm = torch.round(w_grad.mean(), decimals = 4).item(), torch.round(w_grad.std(), decimals = 4).item(), torch.round(w_grad.norm(), decimals = 4).item()
                 output.append({'mean': mean, 'std': std, 'norm': norm})
         return output
-
 
 
     def diagnose(self, activation_stats: List[Dict[str, float]], gradient_stats: List[Dict[str, float]]) -> str:
