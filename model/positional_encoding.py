@@ -11,7 +11,7 @@ class Solution:
         # then compute all values at once with broadcasting (no loops needed).
         # Assign sine to even columns (PE[:, 0::2]) and cosine to odd columns (PE[:, 1::2]).
         # Round to 5 decimal places.
-        PE = np.array([np.array([(1e-4) ** ((i - 1) / d_model) for i in range(d_model)]) * pos for pos in range(seq_len)])
-        PE[:, 0::2] = np.round(np.sin(PE[:, 0::2] * (1e-4) ** (1/d_model)), 5)
+        PE = np.array([np.array([(1e-4) ** (2 * (i//2) / d_model) for i in range(d_model)]) * pos for pos in range(seq_len)])
+        PE[:, 0::2] = np.round(np.sin(PE[:, 0::2]), 5)
         PE[:, 1::2] = np.round(np.cos(PE[:, 1::2]), 5)
         return PE
