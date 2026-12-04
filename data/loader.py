@@ -15,14 +15,7 @@ class Solution:
         #
         # Use torch.manual_seed(0) before generating random start indices
         # Use torch.randint to pick random starting positions
-        '''
-        N = len(data)
-        X, Y = torch.tensor([]), torch.tensor([])
-        torch.manual_seed(0)
-        indices = torch.randint(low = 0, high = N - context_length, size = (batch_size, 1))
-        bounds = indices + torch.arange(context_length)
-        X, Y = data[bounds], data[bounds + 1]
-        return (X, Y)
+        # Brute force method (suboptimal)
         '''
         N = len(data)
         X, Y = torch.empty(batch_size, context_length, dtype=int), torch.empty(batch_size, context_length, dtype=int)
@@ -31,4 +24,12 @@ class Solution:
             start = torch.randint(low = 0, high = N - context_length, size = (1,))
             X[i, :] = data[start : start + context_length]
             Y[i, :] = data[start + 1 : start + 1 + context_length]
+        return (X, Y)
+        '''
+        # Pytorch optimized method
+        N = len(data)
+        torch.manual_seed(0)
+        indices = torch.randint(low = 0, high = N - context_length, size = (batch_size, 1))
+        bounds = indices + torch.arange(context_length)
+        X, Y = data[bounds], data[bounds + 1]
         return (X, Y)
