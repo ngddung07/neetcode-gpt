@@ -9,6 +9,7 @@ class Solution:
         generator = torch.manual_seed(0)
         initial_state = generator.get_state()
         gen_context = context
+        token_to_char = []
         for i in range(new_chars):
             # 1. Crop context to context_length if it exceeds it: context[:, -context_length:]
             # 2. Run model(text) -> take last position's logits
@@ -21,10 +22,8 @@ class Solution:
             generator.set_state(initial_state)
             # 4. Append sampled token to context with torch.cat
             gen_context = torch.cat((gen_context, sample), dim=-1)
-        # 5. Map token to character using int_to_char and accumulate result
-        token_to_char = []
-        for token in gen_context[:, -new_chars:].reshape(-1):
-            token_to_char.append(int_to_char[int(token)])
+            # 5. Map token to character using int_to_char and accumulate result
+            token_to_char.append(int_to_char[int(sample)])
         return "".join(token_to_char)
 
         # Once your code passes the test, check out the Colab link to see your code generate new Drake lyrics!
