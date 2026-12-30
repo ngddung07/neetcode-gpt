@@ -14,6 +14,7 @@ version of it, with an experiment comparing the two.
 pip install -r requirements.txt
 python generate.py   # 5000 characters of Drake-style lyrics from the pretrained GPT
 python train.py      # GQA + KV-cache experiment (see below)
+python qwen_chat.py  # chat with Qwen2.5 running on this GPT (see below)
 ```
 
 The first run `git clone`s the pretrained weights (~19 MB) from
@@ -31,6 +32,7 @@ generate.py     Solution.generate: sample text from a GPT
                 __main__: load the pretrained GPT and print 5000 characters
 train.py        Solution.train: GPT training loop (AdamW + cross-entropy, optional progress bar)
                 __main__: GQA + KV-cache experiment
+qwen_chat.py    Chat with Qwen2.5: interactive, or one question on the command line
 
 model/          Attention, Transformer, GPT architecture
   attention.py                SingleHeadAttention: causal self-attention head
@@ -42,6 +44,7 @@ model/          Attention, Transformer, GPT architecture
   kv_cache.py                 KVCache, CachedAttention, generate_cached (KV-cached sampling)
   pretrained.py               DRAKE_SONG_STRUCTURE; loads the pretrained Drake GPT (load_drake_gpt) and converts it
                               to GQA by mean-pooling K/V heads (load_drake_gqa)
+  qwen.py                     QwenGPT: GQAGPT with RoPE, RMSNorm and SwiGLU; loads the official Qwen2.5 weights
   normalization.py            Normalization: layer normalization
   batch_normalization.py      BatchNormalization
   rms_normalization.py        RMSNormalization
@@ -82,6 +85,24 @@ model to continue, and a repeated section (the chorus) reuses its first text wor
 
 GQA and KV caching are speed and memory techniques, not quality improvements: expect the GQA lyrics to
 be about as good as the original's, not better.
+
+## Qwen2.5 on this GPT (`python qwen_chat.py`)
+
+`model/qwen.py` turns `GQAGPT` into Qwen2.5 with three changes: RoPE replaces the learned position
+embeddings, RMSNorm replaces LayerNorm, and SwiGLU replaces the ReLU feed-forward layer. The blocks'
+skip connections and `KVCache` are reused.
+
+```bash
+python qwen_chat.py                               # Qwen2.5-0.5B-Instruct (1 GB download)
+python qwen_chat.py --model 3B "your question"    # Qwen2.5-3B-Instruct (6.2 GB download)
+```
+
+The weights are not in this repo. They are downloaded from Hugging Face on the first run and checked
+against their published sha256. The 3B weights are under the
+[Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE) (non-commercial
+use only); the 0.5B weights are Apache 2.0.
+
+[QWEN_ANSWERS.md](QWEN_ANSWERS.md) shows the 3B's answers to three basic knowledge questions.
 
 ## Course
 
