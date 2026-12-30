@@ -2,7 +2,7 @@ import numpy as np
 from typing import List
 
 
-class Solution:
+class MultiLayerBackprop:
     def forward_and_backward(self,
                               x: List[float],
                               W1: List[List[float]], b1: List[float],

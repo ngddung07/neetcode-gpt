@@ -3,7 +3,7 @@ from numpy.typing import NDArray
 from typing import Tuple
 
 
-class Solution:
+class Backprop:
     def backward(self, x: NDArray[np.float64], w: NDArray[np.float64], b: float, y_true: float) -> Tuple[NDArray[np.float64], float]:
         # x: 1D input array
         # w: 1D weight array

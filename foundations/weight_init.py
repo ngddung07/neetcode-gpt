@@ -5,7 +5,7 @@ from typing import List
 import numpy as np
 
 
-class Solution:
+class WeightInit:
 
     def xavier_init(self, fan_in: int, fan_out: int) -> List[List[float]]:
         # Return a (fan_out x fan_in) weight matrix using Xavier/Glorot normal initialization
@@ -44,9 +44,11 @@ class Solution:
             # Random initialization
             case 'random':
                 input_std, hidden_std = 1, 1
+            case _:
+                raise ValueError(f"Unknown init_type: {init_type!r} (expected 'xavier', 'kaiming' or 'random')")
 
-        # Weight matrices generation
-        weights = torch.tensor([(torch.randn(hidden_dim, input_dim) * input_std).tolist() ] + [(torch.randn(hidden_dim, hidden_dim) * hidden_std).tolist() for i in range(num_layers - 1)])
+        # Weight matrices generation (a list, since the first matrix has a different shape)
+        weights = [torch.randn(hidden_dim, input_dim) * input_std] + [torch.randn(hidden_dim, hidden_dim) * hidden_std for _ in range(num_layers - 1)]
 
         # Draw input x
         x = torch.randn(1, input_dim)

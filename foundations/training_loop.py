@@ -3,7 +3,7 @@ from numpy.typing import NDArray
 from typing import Tuple
 
 
-class Solution:
+class TrainingLoop:
     def train(self, X: NDArray[np.float64], y: NDArray[np.float64], epochs: int, lr: float) -> Tuple[NDArray[np.float64], float]:
         # X: (n_samples, n_features)
         # y: (n_samples,) targets

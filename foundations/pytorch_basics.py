@@ -3,7 +3,7 @@ import torch.nn
 from torchtyping import TensorType
 
 # Round all answers to 4 decimal places: torch.round(tensor, decimals=4)
-class Solution:
+class PyTorchBasics:
     def reshape(self, to_reshape: TensorType[float]) -> TensorType[float]:
         # Reshape (M, N) tensor to (M*N/2, 2)
         # Use torch.reshape(tensor, new_shape)

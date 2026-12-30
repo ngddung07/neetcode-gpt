@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from torchtyping import TensorType
 
-class Solution(nn.Module):
+class DigitClassifier(nn.Module):
     def __init__(self):
         super().__init__()
         torch.manual_seed(0)

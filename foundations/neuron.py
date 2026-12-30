@@ -2,7 +2,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 
-class Solution:
+class Neuron:
     def forward(self, x: NDArray[np.float64], w: NDArray[np.float64], b: float, activation: str) -> float:
         # x: 1D input array
         # w: 1D weight array (same length as x)

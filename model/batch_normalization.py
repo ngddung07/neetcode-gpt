@@ -2,7 +2,7 @@ import numpy as np
 from typing import Tuple, List
 
 
-class Solution:
+class BatchNormalization:
     def batch_norm(self, x: List[List[float]], gamma: List[float], beta: List[float],
                    running_mean: List[float], running_var: List[float],
                    momentum: float, eps: float, training: bool) -> Tuple[List[List[float]], List[float], List[float]]:

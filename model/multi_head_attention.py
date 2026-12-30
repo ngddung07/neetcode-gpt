@@ -19,7 +19,7 @@ class MultiHeadedSelfAttention(nn.Module):
         # Run each head on the input, concatenate outputs along dim=2
         # Pass concatenated result through the output projection (W_O)
         # Return result rounded to 4 decimal places
-        att_output = torch.tensor([])
+        att_output = torch.tensor([], device=embedded.device)
         for head in self.attention_list:
             att_output = torch.cat((att_output, head(embedded)), dim=2)
         proj_output = self.projection(att_output)
@@ -42,7 +42,7 @@ class MultiHeadedSelfAttention(nn.Module):
             context_length, attention_dim = k.shape[1], k.shape[2]
             scores = scores / (attention_dim ** 0.5)
 
-            lower_triangular = torch.tril(torch.ones(context_length, context_length))
+            lower_triangular = torch.tril(torch.ones(context_length, context_length, device=embedded.device))
             mask = lower_triangular == 0
             scores = scores.masked_fill(mask, float('-inf'))
             scores = nn.functional.softmax(scores, dim = 2)

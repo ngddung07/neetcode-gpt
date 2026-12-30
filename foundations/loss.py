@@ -2,7 +2,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 
-class Solution:
+class Loss:
 
     def binary_cross_entropy(self, y_true: NDArray[np.float64], y_pred: NDArray[np.float64]) -> float:
         # y_true: true labels (0 or 1)

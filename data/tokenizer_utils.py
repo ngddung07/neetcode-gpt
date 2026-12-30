@@ -1,6 +1,6 @@
 from typing import List, Dict
 
-class Solution:
+class TokenizerUtils:
     def tokenize_numbers(self, numbers: List[int], vocab: Dict[str, int]) -> List[List[str]]:
         # Tokenize each number using greedy left-to-right longest match.
         # Return a list of token lists showing how each number gets split.
