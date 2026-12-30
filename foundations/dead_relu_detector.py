@@ -3,7 +3,7 @@ import torch.nn as nn
 from typing import List
 
 
-class Solution:
+class DeadReLUDetector:
 
     def detect_dead_neurons(self, model: nn.Module, x: torch.Tensor) -> List[float]:
         output = []

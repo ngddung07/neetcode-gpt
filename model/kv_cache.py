@@ -50,3 +50,23 @@ class CachedAttention(nn.Module):
         scores = torch.softmax(att_scores, dim=2)
         return (torch.round(scores @ cached_v, decimals=4), kv_cache)
 
+
+@torch.no_grad()
+def generate_cached(model, new_chars: int, context: torch.Tensor, context_length: int, int_to_char: dict, seed: int = 0) -> str:  # + optional sampling seed
+    # generate.py's Solution.generate for a model with new_cache() (e.g. GQAGPT); differences are commented
+    generator = torch.Generator(device=context.device).manual_seed(seed)
+    gen_context = context
+    token_to_char = []
+    kv_caches = model.new_cache()  # one KVCache per block
+    logits = model(gen_context[:, -context_length:], kv_caches)  # prefill: run the prompt once, filling the caches
+    for i in range(new_chars):
+        probs = torch.softmax(logits[:, -1, :], dim=-1)
+        sample = torch.multinomial(probs, 1, generator=generator)
+        gen_context = torch.cat((gen_context, sample), dim=-1)
+        token_to_char.append(int_to_char[int(sample)])
+        if kv_caches[0].cache_k.shape[1] >= context_length:  # cache full: position embeddings stop at context_length
+            kv_caches = model.new_cache()  # so restart the cache...
+            logits = model(gen_context[:, -(context_length // 2):], kv_caches)  # ...from the last half-window
+        else:
+            logits = model(sample, kv_caches)  # only the new token; earlier K/V come from the cache
+    return "".join(token_to_char)

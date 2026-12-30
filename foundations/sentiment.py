@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from torchtyping import TensorType
 
-class Solution(nn.Module):
+class Sentiment(nn.Module):
     def __init__(self, vocabulary_size: int):
         super().__init__()
         torch.manual_seed(0)

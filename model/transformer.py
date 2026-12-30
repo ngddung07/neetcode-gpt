@@ -24,11 +24,11 @@ class TransformerBlock(nn.Module):
         # Two residual connections with Pre-LN:
         #   x = x + attention(layer_norm_1(x))
         #   x = x + feed_forward(layer_norm_2(x))
-        # Return result rounded to 4 decimal places
+        # Return result
         pass
         embedded = embedded + self.attention(self.ln1(embedded))
         embedded = embedded + self.feed_forward(self.ln2(embedded))
-        return torch.round(embedded, decimals=4)
+        return embedded  # unrounded: torch.round has zero gradient, so the block could not learn
 
     class MultiHeadedSelfAttention(nn.Module):
 
@@ -49,7 +49,7 @@ class TransformerBlock(nn.Module):
                 context_length, attention_dim = k.shape[1], k.shape[2]
                 scores = scores / (attention_dim ** 0.5)
 
-                lower_triangular = torch.tril(torch.ones(context_length, context_length))
+                lower_triangular = torch.tril(torch.ones(context_length, context_length, device=embedded.device))
                 mask = lower_triangular == 0
                 scores = scores.masked_fill(mask, float('-inf'))
                 scores = nn.functional.softmax(scores, dim = 2)

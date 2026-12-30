@@ -2,7 +2,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 
-class Solution:
+class LinearRegressionTraining:
     def get_derivative(self, model_prediction: NDArray[np.float64], ground_truth: NDArray[np.float64], X: NDArray[np.float64]) -> NDArray[np.float64]:
         return np.squeeze(2 * (model_prediction - ground_truth) @ X) / len(X)
 

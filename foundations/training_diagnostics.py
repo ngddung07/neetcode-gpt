@@ -3,7 +3,7 @@ import torch.nn as nn
 from typing import List, Dict
 
 
-class Solution:
+class TrainingDiagnostics:
 
     def compute_activation_stats(self, model: nn.Module, x: torch.Tensor) -> List[Dict[str, float]]:
         # Forward pass through model layer by layer

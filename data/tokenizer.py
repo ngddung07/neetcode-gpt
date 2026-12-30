@@ -1,7 +1,7 @@
 from typing import List
 
 
-class Solution:
+class Tokenizer:
     def get_merges(self, corpus: str, num_merges: int) -> List[List[str]]:
         # 1. Split corpus into a list of individual characters
         # 2. For each merge step:

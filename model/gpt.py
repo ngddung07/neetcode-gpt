@@ -21,15 +21,15 @@ class GPT(nn.Module):
         # 1. Add token embeddings + position embeddings (use torch.arange for positions)
         word_embed = self.word_embed(context)
         B, T = context.shape
-        pos_embed = self.pos_embed(torch.arange(T))
+        pos_embed = self.pos_embed(torch.arange(T, device=context.device))
         x = word_embed + pos_embed
         # 2. Pass through transformer blocks
         x = self.transformer(x)
         # 3. Apply final LayerNorm, then project to vocab_size
         x = self.layer_norm(x)
         x = self.vocab_proj(x)
-        # 4. Return logits rounded to 4 decimal places (no softmax)
-        return torch.round(x, decimals=4)
+        # 4. Return logits (no softmax)
+        return x  # unrounded: torch.round has zero gradient, so the model could not learn
 
     # Do NOT modify the code below this line
     class TransformerBlock(nn.Module):
@@ -53,7 +53,7 @@ class GPT(nn.Module):
                     context_length, attention_dim = k.shape[1], k.shape[2]
                     scores = scores / (attention_dim ** 0.5)
 
-                    lower_triangular = torch.tril(torch.ones(context_length, context_length))
+                    lower_triangular = torch.tril(torch.ones(context_length, context_length, device=embedded.device))
                     mask = lower_triangular == 0
                     scores = scores.masked_fill(mask, float('-inf'))
                     scores = nn.functional.softmax(scores, dim = 2)

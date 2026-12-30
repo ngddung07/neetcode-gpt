@@ -1,0 +1,7 @@
+__pycache__/
+venv/
+.venv/
+*:Zone.Identifier
+# downloaded on first run
+drake-lyric-generator/
+qwen-weights/

@@ -2,7 +2,7 @@ import numpy as np
 from typing import List
 
 
-class Solution:
+class RMSNormalization:
     def rms_norm(self, x: List[float], gamma: List[float], eps: float) -> List[float]:
         # Implement RMS Normalization (similar to LayerNorm but without mean centering or beta)
         x = np.array(x)

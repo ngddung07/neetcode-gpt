@@ -2,7 +2,7 @@ import torch
 from torchtyping import TensorType
 from typing import Tuple
 
-class Solution:
+class Loader:
     def create_batches(self, data: TensorType[int], context_length: int, batch_size: int) -> Tuple[TensorType[int], TensorType[int]]:
         # data: 1D tensor of encoded text (integer token IDs)
         # context_length: number of tokens in each training example
@@ -29,7 +29,7 @@ class Solution:
         # Pytorch optimized method
         N = len(data)
         torch.manual_seed(0)
-        indices = torch.randint(low = 0, high = N - context_length, size = (batch_size, 1))
-        bounds = indices + torch.arange(context_length)
+        indices = torch.randint(low = 0, high = N - context_length, size = (batch_size, 1)).to(data.device)
+        bounds = indices + torch.arange(context_length, device=data.device)
         X, Y = data[bounds], data[bounds + 1]
         return (X, Y)

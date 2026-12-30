@@ -1,7 +1,7 @@
 import numpy as np
 from numpy.typing import NDArray
 
-class Solution:
+class LinearRegression:
 
     def get_model_prediction(self, X: NDArray[np.float64], weights: NDArray[np.float64]) -> NDArray[np.float64]:
         # X is (n, m), weights is (m,) -> return (n,) predictions

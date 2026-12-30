@@ -3,7 +3,7 @@ import torch.nn as nn
 from torchtyping import TensorType
 from typing import List
 
-class Solution:
+class NLPPreprocessing:
     def get_dataset(self, positive: List[str], negative: List[str]) -> TensorType[float]:
         N = len(positive)
         pos_arr = []
